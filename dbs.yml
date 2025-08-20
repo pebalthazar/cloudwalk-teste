@@ -1,0 +1,100 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "resources": [
+    {
+      "type": "Microsoft.ContainerInstance/containerGroups",
+      "apiVersion": "2021-03-01",
+      "name": "cloudwalkdemo1",
+      "location": "[resourceGroup().location]",
+      "properties": {
+        "containers": [
+          {
+            "name": "pg-master",
+            "properties": {
+              "image": "postgres:latest",
+              "resources": {
+                "requests": {
+                  "cpu": 1,
+                  "memoryInGb": 1.5
+                }
+              },
+              "environmentVariables": [
+                {
+                  "name": "POSTGRES_PASSWORD",
+                  "value": "database1"
+                },
+                {
+                  "name": "POSTGRES_DB",
+                  "value": "pg_master"
+                }
+              ],
+              "ports": [
+                {
+                  "port": 5432
+                }
+              ]
+            }
+          }
+        ],
+        "osType": "Linux",
+        "ipAddress": {
+          "type": "Public",
+          "ports": [
+            {
+              "protocol": "TCP",
+              "port": 5432
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.ContainerInstance/containerGroups",
+      "apiVersion": "2021-03-01",
+      "name": "cloudwalkdemo2",
+      "location": "[resourceGroup().location]",
+      "properties": {
+        "containers": [
+          {
+            "name": "pg-replica",
+            "properties": {
+              "image": "postgres:latest",
+              "resources": {
+                "requests": {
+                  "cpu": 1,
+                  "memoryInGb": 1.5
+                }
+              },
+              "environmentVariables": [
+                {
+                  "name": "POSTGRES_PASSWORD",
+                  "value": "database2"
+                },
+                {
+                  "name": "POSTGRES_DB",
+                  "value": "pg_replica"
+                }
+              ],
+              "ports": [
+                {
+                  "port": 5432
+                }
+              ]
+            }
+          }
+        ],
+        "osType": "Linux",
+        "ipAddress": {
+          "type": "Public",
+          "ports": [
+            {
+              "protocol": "TCP",
+              "port": 5432
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
